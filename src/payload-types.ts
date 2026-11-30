@@ -46,7 +46,7 @@ export interface Config {
  */
 export interface User {
   id: number;
-  role?: ('admin' | 'museum-manager' | 'employment-manager') | null;
+  role?: ('admin' | 'museum-manager' | 'university-manager' | 'employment-manager') | null;
   allowedFormSubmissions?: (number | Form)[] | null;
   updatedAt: string;
   createdAt: string;
@@ -232,7 +232,7 @@ export interface Form {
       }[]
     | null;
   showFieldTable?: boolean | null;
-  allowedRoles?: ('admin' | 'museum-manager' | 'employment-manager')[] | null;
+  allowedRoles?: ('admin' | 'museum-manager' | 'university-manager' | 'employment-manager')[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -324,7 +324,7 @@ export interface Page {
   excerpt?: string | null;
   searchKeywords?: string | null;
   full_path?: string | null;
-  allowedRoles?: ('admin' | 'museum-manager' | 'employment-manager')[] | null;
+  allowedRoles?: ('admin' | 'museum-manager' | 'university-manager' | 'employment-manager')[] | null;
   layout?:
     | (
         | {
@@ -6778,6 +6778,7 @@ export interface News {
  */
 export interface PressRelease {
   id: number;
+  mailchimpCampaignId?: string | null;
   pdf?: number | Media | null;
   intro_content?: {
     video?: string | null;
@@ -8381,6 +8382,7 @@ export interface Banner {
     };
     [k: string]: unknown;
   } | null;
+  background?: ('default' | 'yellow') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }

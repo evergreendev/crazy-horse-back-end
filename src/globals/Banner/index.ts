@@ -37,6 +37,11 @@ export const Banner: GlobalConfig = {
                 {
                     name: "message",
                     type: "richText"
+                },
+                {
+                    name: "background",
+                    type: "select",
+                    options: ["default","yellow"]
                 }
             ]
         },
