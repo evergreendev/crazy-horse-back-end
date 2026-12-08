@@ -21,6 +21,14 @@ export const sendFormToMailchimp: CollectionAfterChangeHook<FormSubmission> = as
         if (!audience) return doc
 
         const values = new Map(doc.submissionData?.map(({ field, value }) => [field, value]))
+        const optedIn = form.fields?.some((field) => {
+            if (field.blockType !== 'checkbox' || !field.mailchimpOptIn) return false
+
+            const value: unknown = values.get(field.name)
+            return value === true || value === 'true' || value === 'on' || value === '1'
+        })
+        if (!optedIn) return doc
+
         const mergeFields: Record<string, string | number> = {}
         let email = ''
         for (const field of form.fields || []) {
@@ -48,7 +56,8 @@ export const sendFormToMailchimp: CollectionAfterChangeHook<FormSubmission> = as
             method: 'PUT',
             body: JSON.stringify({
                 email_address: email,
-                status_if_new: 'pending',
+                status_if_new: 'subscribed',
+                status: 'subscribed',
                 merge_fields: mergeFields,
             }),
         })

@@ -9,6 +9,7 @@ import {
     BlocksFeature
 } from "@payloadcms/richtext-lexical";
 import {buildConfig} from 'payload/config'
+import type {Field} from 'payload/types'
 import search from '@payloadcms/plugin-search'
 import formBuilder from '@payloadcms/plugin-form-builder'
 import seoPlugin from '@payloadcms/plugin-seo'
@@ -64,6 +65,16 @@ const mailchimpFieldAccess = {
     read: isAdminFieldLevel,
     create: isAdminFieldLevel,
     update: isAdminFieldLevel,
+};
+
+const mailchimpOptInField: Field = {
+    name: 'mailchimpOptIn',
+    label: 'Mailchimp opt-in checkbox',
+    type: 'checkbox',
+    access: mailchimpFieldAccess,
+    admin: {
+        description: 'A checked response to this field allows the submitter to subscribe. Leave the form checkbox optional and unchecked by default.',
+    },
 };
 
 // @ts-ignore
@@ -258,7 +269,7 @@ export default buildConfig({
                                 admin: {
                                     description: 'Enter EMAIL for the contact address or an audience merge tag such as FNAME. Leave blank to skip this field.',
                                 },
-                            }],
+                            }, ...(block.slug === 'checkbox' ? [mailchimpOptInField] : [])],
                         }),
                     };
                 }),

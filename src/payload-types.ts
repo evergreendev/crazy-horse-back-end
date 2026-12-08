@@ -75,6 +75,7 @@ export interface Form {
             required?: boolean | null;
             defaultValue?: boolean | null;
             mailchimpField?: string | null;
+            mailchimpOptIn?: boolean | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'checkbox';
