@@ -19,7 +19,7 @@ export async function importCampaigns({ api, audience, tag, segment, since, payl
         const result = await api(`/lists/${encodeURIComponent(audience)}/tag-search?name=Press%20Release`)
         const defaultTag = result.tags?.find((t: any) => t.name === 'Press Release')?.id
         if (defaultTag === undefined) log('Exact Press Release tag not found; checking campaign titles only')
-        tagIds.push(String(defaultTag))
+        else tag = String(defaultTag)
     }
     let offset = 0
     const summary = { scanned: 0, qualified: 0, skipped: 0, unresolved: 0, failures: 0 }
