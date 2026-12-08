@@ -13,7 +13,7 @@
     "dev": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.tsx nodemon",
     "build:payload": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.tsx payload build",
     "build:server": "tsc",
-    "build": "yarn copyfiles && yarn build:payload && yarn build:server",
+    "build": "npm run copyfiles && npm run build:payload && npm run build:server",
     "serve": "cross-env PAYLOAD_CONFIG_PATH=dist/payload.config.js NODE_ENV=production node dist/server.js",
     "copyfiles": "copyfiles -u 1 \"src/**/*.{html,css,scss,ttf,woff,woff2,eot,svg,jpg,png}\" dist/",
     "generate:types": "cross-env PAYLOAD_CONFIG_PATH=src/payload.config.tsx payload generate:types",
@@ -24,7 +24,7 @@
     "htmlparser2": "6.1.0",
     "@aws-sdk/client-ses": "^3.637.0",
     "@payloadcms/bundler-webpack": "^1.0.0",
-    "@payloadcms/db-postgres": "^0.8.2",
+    "@payloadcms/db-postgres": "0.8.10",
     "@payloadcms/plugin-cloud": "^3.0.0",
     "@payloadcms/plugin-form-builder": "^1.2.2",
     "@payloadcms/plugin-redirects": "^1.0.2",
@@ -40,6 +40,11 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "uuid": "11.1.0"
+  },
+  "overrides": {
+    "@payloadcms/db-postgres": {
+      "drizzle-kit": "0.23.2"
+    }
   },
   "devDependencies": {
     "@types/express": "^4.17.9",
