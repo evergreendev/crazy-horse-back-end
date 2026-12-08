@@ -8,8 +8,7 @@ Set server-only environment variables in the host environment or `.env`:
 - `MAILCHIMP_API_KEY`: Mailchimp key including its `-usNN` data center suffix.
 - `MAILCHIMP_AUDIENCE_ID`: audience/list ID.
 - `MAILCHIMP_IMPORT_START_DATE`: mandatory ISO timestamp, e.g. `2026-01-01T00:00:00Z`.
-- `MAILCHIMP_PRESS_RELEASE_TAG_ID`: optional tag ID. If neither target is set, the exact `Press Release` tag is resolved with tag-search.
-- `MAILCHIMP_PRESS_RELEASE_SEGMENT_ID`: optional saved segment ID. Set this alone to target only that segment, or set both IDs to qualify campaigns matching either target.
+- `MAILCHIMP_PRESS_RELEASE_TAG_ID`: optional; otherwise exact `Press Release` tag is resolved with tag-search.
 - Existing `DATABASE_URI`, `PAYLOAD_SECRET`, frontend URL and revalidation settings are required for writes and publishing hooks.
 
 Do not put the API key in a `PAYLOAD_PUBLIC_*` variable. Dry-run contacts only Mailchimp and does not initialize Payload.

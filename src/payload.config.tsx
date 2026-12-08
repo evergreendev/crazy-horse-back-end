@@ -56,6 +56,16 @@ import React from 'react';
 import ResendEmailButton from './components/ResendEmailButton';
 import ExportCSVButton from './components/ExportCSVButton';
 import MediaBlock from "./blocks/MediaBlock";
+import MailchimpAudienceField from './components/MailchimpAudienceField';
+import { mailchimpAudiencesEndpoint } from './endpoints/mailchimpAudiences';
+import { sendFormToMailchimp } from './hooks/sendFormToMailchimp';
+
+const mailchimpFieldAccess = {
+    read: isAdminFieldLevel,
+    create: isAdminFieldLevel,
+    update: isAdminFieldLevel,
+};
+
 // @ts-ignore
 export default buildConfig({
     admin: {
@@ -167,6 +177,13 @@ export default buildConfig({
                 },
                 fields: [
                     {
+                        name: 'mailchimpAudienceId',
+                        label: 'Mailchimp audience',
+                        type: 'text',
+                        access: mailchimpFieldAccess,
+                        admin: { components: { Field: MailchimpAudienceField } },
+                    },
+                    {
                         name: "showFieldTable",
                         type: "checkbox",
                         defaultValue: true
@@ -196,7 +213,8 @@ export default buildConfig({
                         (data) => sendEmail(data),
                     ],
                     afterChange: [
-                        associateFileWithSub
+                        associateFileWithSub,
+                        sendFormToMailchimp,
                     ]
                 },
                 fields: [
@@ -220,6 +238,31 @@ export default buildConfig({
                     }
                 }
             }
+        }),
+        (config) => ({
+            ...config,
+            collections: config.collections?.map((collection) => collection.slug === 'forms' ? {
+                ...collection,
+                fields: collection.fields.map((field) => {
+                    if (field.type !== 'blocks' || field.name !== 'fields') return field;
+
+                    return {
+                        ...field,
+                        blocks: field.blocks.map((block) => block.slug === 'message' ? block : {
+                            ...block,
+                            fields: [...block.fields, {
+                                name: 'mailchimpField',
+                                label: 'Map to Mailchimp field',
+                                type: 'text',
+                                access: mailchimpFieldAccess,
+                                admin: {
+                                    description: 'Enter EMAIL for the contact address or an audience merge tag such as FNAME. Leave blank to skip this field.',
+                                },
+                            }],
+                        }),
+                    };
+                }),
+            } : collection),
         }),
         search({
             searchOverrides: {
@@ -266,5 +309,6 @@ export default buildConfig({
     endpoints: [
         resendFormEmailEndpoint,
         exportFormSubmissionsEndpoint,
+        mailchimpAudiencesEndpoint,
     ],
 })

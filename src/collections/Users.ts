@@ -4,8 +4,8 @@ import {isAdminFieldLevel} from "../access/isAdmin";
 export const userRoles = [
     "admin",
     "museum-manager",
-    "university-manager",
-    "employment-manager"
+    "employment-manager",
+    "university-manager"
 ];
 
 const Users: CollectionConfig = {

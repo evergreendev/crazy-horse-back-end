@@ -17,8 +17,9 @@ export async function importCampaigns({ api, audience, tag, segment, since, payl
     if (!since || !Number.isFinite(Date.parse(since))) throw new Error('An explicit ISO import start date is required')
     if (!tag && !segment) {
         const result = await api(`/lists/${encodeURIComponent(audience)}/tag-search?name=Press%20Release`)
-        tag = result.tags?.find((t: any) => t.name === 'Press Release')?.id
-        if (tag === undefined) log('Exact Press Release tag not found; checking campaign titles only')
+        const defaultTag = result.tags?.find((t: any) => t.name === 'Press Release')?.id
+        if (defaultTag === undefined) log('Exact Press Release tag not found; checking campaign titles only')
+        tagIds.push(String(defaultTag))
     }
     let offset = 0
     const summary = { scanned: 0, qualified: 0, skipped: 0, unresolved: 0, failures: 0 }

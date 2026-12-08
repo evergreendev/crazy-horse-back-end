@@ -46,7 +46,7 @@ export interface Config {
  */
 export interface User {
   id: number;
-  role?: ('admin' | 'museum-manager' | 'university-manager' | 'employment-manager') | null;
+  role?: ('admin' | 'museum-manager' | 'employment-manager' | 'university-manager') | null;
   allowedFormSubmissions?: (number | Form)[] | null;
   updatedAt: string;
   createdAt: string;
@@ -74,6 +74,7 @@ export interface Form {
             width?: number | null;
             required?: boolean | null;
             defaultValue?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'checkbox';
@@ -83,6 +84,7 @@ export interface Form {
             label?: string | null;
             width?: number | null;
             required?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'country';
@@ -92,6 +94,7 @@ export interface Form {
             label?: string | null;
             width?: number | null;
             required?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'email';
@@ -122,6 +125,7 @@ export interface Form {
             width?: number | null;
             defaultValue?: number | null;
             required?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'number';
@@ -139,6 +143,7 @@ export interface Form {
                 }[]
               | null;
             required?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'select';
@@ -148,6 +153,7 @@ export interface Form {
             label?: string | null;
             width?: number | null;
             required?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'state';
@@ -158,6 +164,7 @@ export interface Form {
             width?: number | null;
             defaultValue?: string | null;
             required?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'text';
@@ -168,6 +175,7 @@ export interface Form {
             width?: number | null;
             defaultValue?: string | null;
             required?: boolean | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'textarea';
@@ -179,6 +187,7 @@ export interface Form {
             required?: boolean | null;
             maxSize?: number | null;
             fileTypes?: ('Images' | 'Video' | 'PDF' | 'WordDocs')[] | null;
+            mailchimpField?: string | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'FileUpload';
@@ -231,8 +240,9 @@ export interface Form {
         id?: string | null;
       }[]
     | null;
+  mailchimpAudienceId?: string | null;
   showFieldTable?: boolean | null;
-  allowedRoles?: ('admin' | 'museum-manager' | 'university-manager' | 'employment-manager')[] | null;
+  allowedRoles?: ('admin' | 'museum-manager' | 'employment-manager' | 'university-manager')[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -324,7 +334,7 @@ export interface Page {
   excerpt?: string | null;
   searchKeywords?: string | null;
   full_path?: string | null;
-  allowedRoles?: ('admin' | 'museum-manager' | 'university-manager' | 'employment-manager')[] | null;
+  allowedRoles?: ('admin' | 'museum-manager' | 'employment-manager' | 'university-manager')[] | null;
   layout?:
     | (
         | {
