@@ -44,7 +44,7 @@
   },
   "overrides": {
     "@payloadcms/db-postgres": {
-      "drizzle-kit": "0.23.2"
+      "drizzle-kit": "0.24.0"
     }
   },
   "devDependencies": {
