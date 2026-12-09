@@ -11,6 +11,18 @@ export async function requestMailchimp(path: string, init?: RequestInit) {
         },
         signal: AbortSignal.timeout(5000),
     })
-    if (!response.ok) throw new Error(`Mailchimp request failed (${response.status})`)
+    if (!response.ok) {
+        const problem = await response.json().catch(() => null)
+        const knownTitles = [
+            'API Key Invalid', 'Authorization Failure', 'Forbidden', 'Invalid Resource',
+            'Member Exists', 'Member In Compliance State', 'Resource Not Found',
+        ]
+        const title = knownTitles.includes(problem?.title) ? `: ${problem.title}` : ''
+        const fields = Array.isArray(problem?.errors) ? problem.errors
+            .map((error) => error?.field)
+            .filter((field) => typeof field === 'string' && /^(email_address|status|merge_fields(?:\.[A-Z0-9_]{1,10})?)$/.test(field)) : []
+        const fieldDetails = fields.length ? ` (fields: ${fields.join(', ')})` : ''
+        throw new Error(`Mailchimp request failed (${response.status})${title}${fieldDetails}`)
+    }
     return response
 }

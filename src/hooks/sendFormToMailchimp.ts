@@ -18,7 +18,11 @@ export const sendFormToMailchimp: CollectionAfterChangeHook<FormSubmission> = as
             req,
         })
         const audience = form.mailchimpAudienceId?.trim()
-        if (!audience) return doc
+        const logContext = { formId: form.id, submissionId: doc.id }
+        if (!audience) {
+            payload.logger.info({ ...logContext, msg: 'Mailchimp sync skipped because the form has no audience' })
+            return doc
+        }
 
         const values = new Map(doc.submissionData?.map(({ field, value }) => [field, value]))
         const optedIn = form.fields?.some((field) => {
@@ -27,7 +31,16 @@ export const sendFormToMailchimp: CollectionAfterChangeHook<FormSubmission> = as
             const value: unknown = values.get(field.name)
             return value === true || value === 'true' || value === 'on' || value === '1'
         })
-        if (!optedIn) return doc
+        if (!optedIn) {
+            const hasOptInField = form.fields?.some((field) => field.blockType === 'checkbox' && field.mailchimpOptIn)
+            payload.logger.info({
+                ...logContext,
+                msg: hasOptInField
+                    ? 'Mailchimp sync skipped because the opt-in checkbox was not checked'
+                    : 'Mailchimp sync skipped because the form has no Mailchimp opt-in checkbox',
+            })
+            return doc
+        }
 
         const mergeFields: Record<string, string | number> = {}
         let email = ''
@@ -61,6 +74,7 @@ export const sendFormToMailchimp: CollectionAfterChangeHook<FormSubmission> = as
                 merge_fields: mergeFields,
             }),
         })
+        payload.logger.info({ ...logContext, msg: 'Mailchimp accepted the form subscription' })
     } catch (error) {
         payload.logger.error(`Mailchimp sync failed for form submission ${doc.id}: ${error.message}`)
     }
