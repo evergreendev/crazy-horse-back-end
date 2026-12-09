@@ -24,24 +24,25 @@ export const sendFormToMailchimp: CollectionAfterChangeHook<FormSubmission> = as
             return doc
         }
 
-        const values = new Map(doc.submissionData?.map(({ field, value }) => [field, value]))
-        const optedIn = form.fields?.some((field) => {
-            if (field.blockType !== 'checkbox' || !field.mailchimpOptIn) return false
-
-            const value: unknown = values.get(field.name)
-            return value === true || value === 'true' || value === 'on' || value === '1'
+        const optInNames = form.fields?.flatMap((field) =>
+            field.blockType === 'checkbox' && field.mailchimpOptIn ? [field.name] : [],
+        ) ?? []
+        const optedIn = doc.submissionData?.some(({ field, value }) => {
+            const checked = typeof value === 'string' ? value.trim().toLowerCase() : value
+            return [true, 'true', 'on', '1', 'yes'].includes(checked)
+                && optInNames.includes(field)
         })
         if (!optedIn) {
-            const hasOptInField = form.fields?.some((field) => field.blockType === 'checkbox' && field.mailchimpOptIn)
             payload.logger.info({
                 ...logContext,
-                msg: hasOptInField
+                msg: optInNames.length
                     ? 'Mailchimp sync skipped because the opt-in checkbox was not checked'
                     : 'Mailchimp sync skipped because the form has no Mailchimp opt-in checkbox',
             })
             return doc
         }
 
+        const values = new Map(doc.submissionData?.map(({ field, value }) => [field, value]))
         const mergeFields: Record<string, string | number> = {}
         let email = ''
         for (const field of form.fields || []) {
